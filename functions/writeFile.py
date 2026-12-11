@@ -1,5 +1,15 @@
 import os
 
+"""This function will write a specified message into a specified file, relative to the current working directory. If the file and the path to it do not exist yet, they will be created.
+
+Parameters:
+	workingDirectory    str    The name of the current working directory.
+	filePath    str    The relative filepath of a file that will be written to.
+	content    str    The content that will be written into the specified file.
+
+Return:
+	returnMsg    str    Either an error message if something went wrong, or a success message indicating how many characters were written into the file.
+"""
 def writeFile(workingDirectory: str, filePath: str, content: str) -> str:
 	returnMsg: str = ""
 
@@ -24,3 +34,25 @@ def writeFile(workingDirectory: str, filePath: str, content: str) -> str:
 		returnMsg = f"Error: Unknown issue arose.\nMessage is: {e}"
 
 	return returnMsg
+
+schema_writeFile = {
+	"type": "function",
+	"function": {
+		"name": "write_file",
+		"description": "A function that will write a specified message into a specified file, relative to the current working directory.",
+		"parameters": {
+			"type": "object",
+			"properties": {
+				"filePath": {
+					"type": "string",
+					"description": "The filepath to a file that will be written into, relative to the current working directory. If the directories leading to the file or the file itself do not already exist, they will be automatically created.",
+				},
+				"content": {
+					"type": "string",
+					"description": "Text that will be written to a file.",
+				},
+			},
+			"required": ["filePath", "content"],
+		},
+	},
+}
