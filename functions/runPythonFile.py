@@ -47,7 +47,7 @@ def runPythonFile(workingDirectory: str, filePath: str, args: list[str] | None =
 schema_runPythonFile = {
 	"type": "function",
 	"function": {
-		"name": "run_python_file",
+		"name": "runPythonFile",
 		"description": "This function will run a specified Python file, relative to the current working directory. Arguments to be passed to the specified file may optionally be provided.",
 		"parameters": {
 			"type": "object",

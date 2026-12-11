@@ -31,10 +31,10 @@ def callFunction(toolCall, verbose: bool = False) -> dict:
 		print(f" - Calling function: {functionName}")
 
 	functionsMap: dict[str, Callable[..., str]] = {
-		"get_file_content": getFileContent,
-		"get_files_info": getFilesInfo,
-		"run_python_file": runPythonFile,
-		"write_file": writeFile,
+		"getFileContent": getFileContent,
+		"getFilesInfo": getFilesInfo,
+		"runPythonFile": runPythonFile,
+		"writeFile": writeFile,
 	}
 
 	toolMsg: dict = {
