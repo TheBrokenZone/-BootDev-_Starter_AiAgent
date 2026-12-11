@@ -43,3 +43,21 @@ def getFilesInfo(workingDirectory: str, directory: str = ".") -> str:
 
 
 	return returnMsg
+
+
+schema_getFilesInfo = {
+	"type": "function",
+	"function": {
+		"name": "get_files_info",
+		"description": "Lists the files and subdirectories inside a specified directory relative to the working directory, additionally providing the file sizes and whether or not the files are directories.",
+		"parameters": {
+			"type": "object",
+			"properties": {
+				"directory": {
+					"type": "string",
+					"description": "The path of the directory to list files from, relative to the working directory (default is the working directory itself).",
+				},
+			},
+		},
+	},
+}
