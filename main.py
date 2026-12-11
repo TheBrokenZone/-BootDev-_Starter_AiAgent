@@ -3,11 +3,15 @@ from dotenv import load_dotenv
 from openai import OpenAI
 import argparse
 from config import AI_MODEL
+from prompts import systemPrompt
+from callFunction import availableFunctions
+import json
 
 def generateContent(client, messagesList, flags: dict[str, bool]) -> None:
 	response = client.chat.completions.create(
 		model=AI_MODEL,
 		messages=messagesList,
+		tools=availableFunctions,
 	)
 
 	if (not (response.usage == None)):
@@ -43,6 +47,7 @@ def main():
 	flags["verbose"] = args.verbose
 
 	messagesList: list[dict[str, str]] = [
+					{"role": "system", "content": systemPrompt},
 					{"role": "user", "content": args.userPrompt},
 					]
 
