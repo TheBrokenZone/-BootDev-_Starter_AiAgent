@@ -15,6 +15,8 @@ def generateContent(client, messagesList, flags: dict[str, bool]) -> None:
 	)
 
 	if (not (response.usage == None)):
+		currentMessage = response.choices[0].message
+
 		if (flags["verbose"]):
 			print(f"User prompt: {messagesList[-1]["content"]}")
 			promptTokens: int = response.usage.prompt_tokens
@@ -22,7 +24,13 @@ def generateContent(client, messagesList, flags: dict[str, bool]) -> None:
 
 			print(f"Prompt tokens: {promptTokens}\nResponse tokens: {responseTokens}")
 
-		print(response.choices[0].message.content)
+		if (not (currentMessage.tool_calls == None)):
+			for toolUse in currentMessage.tool_calls:
+				functionArgs = json.loads(toolUse.function.arguments or "{}")
+				print(f"Calling function: {toolUse.function.name}({functionArgs})")
+		else:
+			print(currentMessage.content)
+
 	else:
 		raise RuntimeError("Usage is None. Potential failed API request")
 

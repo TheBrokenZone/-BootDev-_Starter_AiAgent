@@ -1,5 +1,5 @@
-from functions.getFileInfo import schema_getFileInfo
+from functions.getFilesInfo import schema_getFilesInfo
 
 availableFunctions = [
-	schema_getFileInfo,
+	schema_getFilesInfo,
 ]
