@@ -4,8 +4,7 @@ from openai import OpenAI
 import argparse
 from config import AI_MODEL
 from prompts import systemPrompt
-from callFunction import availableFunctions
-import json
+from callFunction import availableFunctions, callFunction
 
 def generateContent(client, messagesList, flags: dict[str, bool]) -> None:
 	response = client.chat.completions.create(
@@ -26,8 +25,13 @@ def generateContent(client, messagesList, flags: dict[str, bool]) -> None:
 
 		if (not (currentMessage.tool_calls == None)):
 			for toolUse in currentMessage.tool_calls:
-				functionArgs = json.loads(toolUse.function.arguments or "{}")
-				print(f"Calling function: {toolUse.function.name}({functionArgs})")
+				toolResult: dict = callFunction(toolUse, flags["verbose"])
+
+				if (toolResult["content"] == ""):
+					raise Exception("Error: Something went wrong with the tool call.")
+				else:
+					if (flags["verbose"]):
+						print(f"-> {toolResult['content']}")
 		else:
 			print(currentMessage.content)
 
