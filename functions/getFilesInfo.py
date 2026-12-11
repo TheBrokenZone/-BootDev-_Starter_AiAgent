@@ -48,7 +48,7 @@ def getFilesInfo(workingDirectory: str, directory: str = ".") -> str:
 schema_getFilesInfo = {
 	"type": "function",
 	"function": {
-		"name": "get_files_info",
+		"name": "getFilesInfo",
 		"description": "Lists the files and subdirectories inside a specified directory relative to the working directory, additionally providing the file sizes and whether or not the files are directories.",
 		"parameters": {
 			"type": "object",

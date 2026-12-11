@@ -37,7 +37,7 @@ def getFileContent(workingDirectory: str, filePath: str) -> str:
 schema_getFileContent = {
 	"type": "function",
 	"function": {
-		"name": "get_file_content",
+		"name": "getFileContent",
 		"description": "A function that returns up to 10000 characters from a specified file, with the specified file being relative to the current working directory.",
 		"parameters": {
 			"type": "object",

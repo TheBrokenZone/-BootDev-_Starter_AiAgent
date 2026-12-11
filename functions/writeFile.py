@@ -38,7 +38,7 @@ def writeFile(workingDirectory: str, filePath: str, content: str) -> str:
 schema_writeFile = {
 	"type": "function",
 	"function": {
-		"name": "write_file",
+		"name": "writeFile",
 		"description": "A function that will write a specified message into a specified file, relative to the current working directory.",
 		"parameters": {
 			"type": "object",
